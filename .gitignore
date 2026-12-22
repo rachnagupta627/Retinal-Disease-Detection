@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# macOS files
+.DS_Store
+
+# Dataset files
+data/
+datasets/
+.cache/
+*.parquet
+
+# Trained model checkpoints
+*.pth
+*.pt
+
+# Secrets
+.env
+.streamlit/secrets.toml
