@@ -1,0 +1,8 @@
+Model,Best Validation Accuracy (%)
+DenseNet121 Optimized,91.95
+DenseNet121 Fine-Tuned,88.87
+DenseNet121 Baseline,86.95
+VGG16,85.23
+MobileNetV2,84.71
+ResNet18,81.82
+Custom CNN,72.0

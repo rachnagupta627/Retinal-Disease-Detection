@@ -1,0 +1,3 @@
+Configuration,Training Accuracy (%),Validation Accuracy (%),Validation Loss,Time (Seconds)
+BN Statistics Updated,86.25,91.1,0.4418365696775038,46.97376203536987
+BN Statistics Frozen,86.55,89.7,0.4480274595107073,46.25133919715881

@@ -1,0 +1,4 @@
+Configuration,Learning Rate,Dropout,Weight Decay,Training Accuracy (%),Validation Accuracy (%),Validation Loss,Time (Seconds)
+Config 2,5e-05,0.3,0.0001,86.25,91.1,0.4418365696775038,44.84108018875122
+Config 1,0.0001,0.3,0.0001,86.425,90.3,0.4715089461553284,49.12498712539673
+Config 3,0.0001,0.5,0.0001,81.5,89.1,0.5389159816048702,44.79502487182617
