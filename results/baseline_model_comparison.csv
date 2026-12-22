@@ -1,0 +1,6 @@
+Model,Final Training Accuracy (%),Best Validation Accuracy (%),Final Validation Loss,Training Time (Minutes)
+DenseNet121,84.27,86.95,0.492,47.04
+VGG16,79.46,85.23,0.5694,70.27
+MobileNetV2,84.74,84.71,0.4948,24.63
+ResNet18,80.49,81.82,0.5991,25.14
+Custom CNN,71.42,72.0,0.8882,18.09
