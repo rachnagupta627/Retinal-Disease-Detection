@@ -112,23 +112,59 @@ The following techniques were explored:
 - Hyperparameter Tuning
 - Early Stopping
 
-## 9. Model Performance
+## 9. Model Performance & Efficiency
 
-| Model | Validation Accuracy | Test Accuracy |
-|---|---:|---:|
-| Custom CNN | 72.00% | 37.50% |
-| ResNet18 | 81.82% | 62.30% |
-| VGG16 | 85.23% | 65.60% |
-| MobileNetV2 | 84.71% | 71.00% |
-| DenseNet121 Baseline | 86.95% | 65.50% |
-| DenseNet121 Fine-Tuned | 88.87% | 70.90% |
-| DenseNet121 Optimized | 91.95% | 63.70% |
+| Model | Parameters | Checkpoint Size | Training Time (min) | Validation Accuracy | Test Accuracy | Macro F1-Score | Eval Time (1,000 imgs) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Custom CNN | 32,132 | 0.13 MB | 18.09 | 72.00% | 37.50% | 31.76% | 3.38 s |
+| ResNet18 | 11,178,564 | 42.72 MB | 25.14 | 81.82% | 62.30% | 56.76% | 5.82 s |
+| VGG16 | 134,276,932 | 512.23 MB | 70.27 | 85.23% | 65.60% | 60.05% | 15.05 s |
+| MobileNetV2 | 2,228,996 | 8.73 MB | 24.63 | 84.71% | **71.00%** | **70.44%** | 5.96 s |
+| DenseNet121 Baseline | 6,957,956 | 27.12 MB | 47.04 | 86.95% | 65.50% | 61.55% | 9.73 s |
+| DenseNet121 Fine-Tuned | 6,957,956 | 27.12 MB | 50.36 | 88.87% | 70.90% | 68.91% | 9.46 s |
+| DenseNet121 Optimized | 6,957,956 | 27.12 MB | 83.62 | **91.95%** | 63.70% | 62.96% | 9.56 s |
 
 Validation accuracy represents the highest recorded
 validation accuracy during training.
 
 The Custom CNN checkpoint was saved after the final
 epoch rather than the highest-validation-accuracy epoch.
+
+### Key Evaluation Visualizations
+
+#### Baseline Model Comparison
+![Baseline Model Comparison](results/baseline_model_comparison.png)
+
+#### Final Test Performance Comparison
+![Final Test Performance](results/final_test_performance.png)
+
+#### Confusion Matrices (All 7 Models)
+![Confusion Matrices](results/confusion_matrices.png)
+
+## 9.1 Pretrained Model Checkpoints (Hugging Face)
+
+Because trained PyTorch weights (`.pth`) are large and excluded from Git via `.gitignore`, the trained model checkpoints are hosted on Hugging Face Hub:
+
+- **Hugging Face Model Repository**: https://huggingface.co/GuptaRachna/Retinal-Disease-Detection
+
+| Model | Checkpoint File | Size | Hugging Face Download |
+|---|---|---:|---|
+| DenseNet121 Optimized *(Deployed in `app.py`)* | `densenet121_optimized_best.pth` | 27.12 MB | [Download](https://huggingface.co/GuptaRachna/Retinal-Disease-Detection/resolve/main/densenet121_optimized_best.pth) |
+| DenseNet121 Fine-Tuned | `densenet121_finetuned_best.pth` | 27.12 MB | [Download](https://huggingface.co/GuptaRachna/Retinal-Disease-Detection/resolve/main/densenet121_finetuned_best.pth) |
+| DenseNet121 Baseline | `densenet121_best.pth` | 27.12 MB | [Download](https://huggingface.co/GuptaRachna/Retinal-Disease-Detection/resolve/main/densenet121_best.pth) |
+| MobileNetV2 *(Highest Test Accuracy)* | `mobilenetv2_best.pth` | 8.73 MB | [Download](https://huggingface.co/GuptaRachna/Retinal-Disease-Detection/resolve/main/mobilenetv2_best.pth) |
+| ResNet18 | `resnet18_best.pth` | 42.72 MB | [Download](https://huggingface.co/GuptaRachna/Retinal-Disease-Detection/resolve/main/resnet18_best.pth) |
+| Custom CNN | `custom_cnn.pth` | 0.13 MB | [Download](https://huggingface.co/GuptaRachna/Retinal-Disease-Detection/resolve/main/custom_cnn.pth) |
+
+> **Note**: When running `app.py`, `models/densenet121_optimized_best.pth` is automatically downloaded from Hugging Face if it is not already present locally. You can also download all hosted checkpoints manually:
+>
+> ```python
+> from huggingface_hub import snapshot_download
+> snapshot_download(
+>     repo_id="GuptaRachna/Retinal-Disease-Detection",
+>     local_dir="models"
+> )
+> ```
 
 ## 10. Selected Deployment Model
 
@@ -162,6 +198,8 @@ The application displays:
 
 Grad-CAM highlights model attention but does not
 establish clinical correctness.
+
+![Grad-CAM Visualization](results/gradcam_visualization.png)
 
 ## 12. Streamlit Dashboard
 
@@ -217,7 +255,9 @@ python -m pip install -r requirements.txt
 
 Ensure the trained model checkpoint is available at:
 
-models/densenet121_optimized_best.pth
+`models/densenet121_optimized_best.pth`
+
+*(If the checkpoint is missing locally, `app.py` automatically downloads it from [GuptaRachna/Retinal-Disease-Detection](https://huggingface.co/GuptaRachna/Retinal-Disease-Detection) on Hugging Face.)*
 
 Run the Streamlit application:
 

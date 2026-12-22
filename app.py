@@ -11,6 +11,7 @@ import plotly.express as px
 from torchvision import models, transforms
 from PIL import Image, ImageOps
 from pathlib import Path
+from huggingface_hub import hf_hub_download
 
 
 # Page configuration
@@ -25,22 +26,42 @@ st.set_page_config(
 # Model configuration
 BASE_DIR = Path(__file__).resolve().parent
 
+HF_REPO_ID = "GuptaRachna/Retinal-Disease-Detection"
+MODEL_FILENAME = "densenet121_optimized_best.pth"
+
 MODEL_PATH = (
     BASE_DIR / "models" /
-    "densenet121_optimized_best.pth"
+    MODEL_FILENAME
 )
 
 CLASS_NAMES = ["CNV", "DME", "DRUSEN", "NORMAL"]
 
 DEVICE = torch.device(
-    "mps" if torch.backends.mps.is_available()
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
     else "cpu"
 )
+
+
+# Ensure checkpoint exists locally (download from Hugging Face if missing)
+def get_model_path():
+    if MODEL_PATH.exists():
+        return MODEL_PATH
+
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    downloaded_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename=MODEL_FILENAME,
+        local_dir=str(MODEL_PATH.parent)
+    )
+    return Path(downloaded_path)
 
 
 # Load trained model
 @st.cache_resource
 def load_model():
+
+    checkpoint_path = get_model_path()
 
     model = models.densenet121(weights=None)
 
@@ -51,7 +72,7 @@ def load_model():
 
     model.load_state_dict(
         torch.load(
-            MODEL_PATH,
+            checkpoint_path,
             map_location="cpu",
             weights_only=True
         )
@@ -950,6 +971,12 @@ elif page == "About Project":
     MobileNetV2 achieved the highest observed
     test accuracy of 71.00%.
     """)
+
+    st.markdown(
+        "**Trained Model Checkpoints (Hugging Face):** "
+        "[GuptaRachna/Retinal-Disease-Detection]"
+        "(https://huggingface.co/GuptaRachna/Retinal-Disease-Detection)"
+    )
 
     st.divider()
 
